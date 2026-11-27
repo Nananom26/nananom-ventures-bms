@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nananom Ventures | NV-BMS</title>
+<style>
+:root{--navy:#14283f;--gold:#d5a63c;--bg:#f3f5f8;--ink:#1d2939;--muted:#667085;--line:#e5e9ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px}.brand small{display:block;font-weight:400;color:#d4dce6;font-size:12px}
+main{max-width:1200px;margin:auto;padding:20px}.notice{background:#fff7e6;border:1px solid #f0d89c;padding:12px 14px;border-radius:10px;margin-bottom:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}button,.tab{border:0;border-radius:8px;padding:10px 13px;background:#e8edf3;color:var(--navy);font-weight:650;cursor:pointer}button.primary{background:var(--navy);color:white}button.danger{background:#fde8e7;color:#9c2520}
+.tab.active{background:var(--navy);color:white}.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card,.section{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.kpi{font-size:25px;font-weight:800;margin-top:7px}.muted{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 12px}
+input,select{width:100%;padding:10px;border:1px solid #cfd6df;border-radius:8px;background:white;font:inherit}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
+.tablewrap{overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:12px}.tag{display:inline-block;background:#eef2f6;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:600px){main{padding:12px}header{padding:15px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NANANOM VENTURES <small>Business Management System · NV-BMS</small></div><span class="tag">GHS · Toase, Ashanti Region</span></header>
+<main>
+<div class="notice"><b>Prototype notice:</b> This is a local demonstration dashboard. It does not yet have secure staff login, a shared online database, live payments or multi-device synchronisation. Do not enter real confidential business or customer information.</div>
+<nav id="tabs">
+<button class="tab active" data-tab="overview">Dashboard</button><button class="tab" data-tab="shops">Shops</button><button class="tab" data-tab="stock">Warehouse & Stock</button><button class="tab" data-tab="sales">Sales</button><button class="tab" data-tab="vehicles">Vehicles & Routes</button><button class="tab" data-tab="credit">Credit & Debts</button><button class="tab" data-tab="expenses">Vehicle Expenses</button><button class="tab" data-tab="staff">Staff & Roles</button><button class="tab" data-tab="reports">Reports</button>
+</nav>
+<section id="overview" class="panel active">
+<h2>Owner dashboard</h2><div class="grid">
+<div class="card"><div class="muted">Shops / outlets</div><div class="kpi" id="shopCount">4</div></div>
+<div class="card"><div class="muted">Staff account capacity</div><div class="kpi">25</div></div>
+<div class="card"><div class="muted">Currency</div><div class="kpi">GH₵</div></div>
+<div class="card"><div class="muted">Credit approval ceiling</div><div class="kpi">GH₵1,000</div></div>
+</div><div class="section"><h3>Management overview</h3><p class="muted">Use the sections above to manage the demonstration records. The live system will require a secure backend and hosting before staff can use it across devices.</p></div>
+</section>
+<section id="shops" class="panel">
+<h2>Shops & branches</h2><div class="section"><h3>Add a shop or outlet</h3><div class="formgrid"><div><label>Shop name</label><input id="shopName" placeholder="e.g. Nananom Ventures - Shop 5"></div><div><label>Town / location</label><input id="shopLocation" placeholder="Enter location"></div><div><label>Manager</label><input id="shopManager" placeholder="Manager name"></div></div><div class="actions"><button class="primary" onclick="addShop()">Add shop</button></div></div>
+<div class="section"><h3>Current shops</h3><div class="tablewrap"><table><thead><tr><th>Shop</th><th>Location</th><th>Manager</th><th>Action</th></tr></thead><tbody id="shopRows"></tbody></table></div></div>
+</section>
+<section id="stock" class="panel"><h2>Warehouse & stock</h2><div class="section"><p>Planned functions: receive purchases, supplier records, stock transfers to shops and vehicles, returns, stock counts, damaged/expired goods and stock adjustment approvals.</p><span class="tag">Central warehouse → shops → route vehicles</span></div></section>
+<section id="sales" class="panel"><h2>Sales & POS</h2><div class="section"><p>Planned functions: wholesale and retail sales, receipts, cash, mobile money, bank and approved credit payments.</p></div></section>
+<section id="vehicles" class="panel"><h2>Vehicle route settlement</h2><div class="section"><h3>Daily cash reconciliation calculator</h3><div class="formgrid">
+<div><label>Goods loaded (GH₵)</label><input type="number" id="loaded" value="10000" oninput="calc()"></div>
+<div><label>Goods returned (GH₵)</label><input type="number" id="returned" value="2000" oninput="calc()"></div>
+<div><label>New credit issued today (GH₵)</label><input type="number" id="newCredit" value="1500" oninput="calc()"></div>
+<div><label>Old debts collected today (GH₵)</label><input type="number" id="collected" value="500" oninput="calc()"></div>
+<div><label>Cash brought home (GH₵)</label><input type="number" id="cash" value="7000" oninput="calc()"></div>
+</div><div class="grid" style="margin-top:14px"><div class="card">Goods sold<div class="kpi" id="sold">GH₵8,000.00</div></div><div class="card">Expected cash<div class="kpi" id="expected">GH₵7,000.00</div></div><div class="card">Difference<div class="kpi" id="difference">GH₵0.00</div><div id="status" class="muted">Balanced</div></div></div><p class="muted">Expected cash = (goods loaded − goods returned) − new credit + old debts collected. Record vehicle expenses separately unless company policy says they are paid from route cash.</p></div></section>
+<section id="credit" class="panel"><h2>Credit & debt control</h2><div class="section"><h3>Proposed editable approval limits</h3><div class="grid"><div class="card">Staff<div class="kpi">GH₵200</div></div><div class="card">Manager<div class="kpi">GH₵500</div></div><div class="card">Admin<div class="kpi">GH₵1,000</div></div><div class="card">Above GH₵1,000<div class="kpi">Owner</div></div></div><p class="muted">Proposed limits need to be configured in the live system. Customer ledgers should track credit, repayments, collections and outstanding balances.</p></div></section>
+<section id="expenses" class="panel"><h2>Vehicle maintenance expenses</h2><div class="section"><p><b>Workflow:</b> Driver submits expense claim → Manager reviews and confirms → Owner monitors approvals and totals.</p><p class="muted">Expense categories: fuel, servicing, oil and filters, repairs, tyres, battery/electrical, washing, licensing and other costs. Drivers must not approve their own claims.</p></div></section>
+<section id="staff" class="panel"><h2>Staff & permissions</h2><div class="section"><p>Designed capacity: up to 25 staff accounts, with role-based access controlled by the owner/admin.</p><p class="muted">Secure individual accounts, password protection, server-side permissions and audit logs are not active in this prototype.</p></div></section>
+<section id="reports" class="panel"><h2>Reports</h2><div class="section"><p>Planned reports: daily/weekly/monthly sales, shop performance, stock movement, profit, customer debts, vehicle settlements, maintenance expenses and staff activity.</p></div></section>
+</main>
+<script>
+const defaults=[{name:"Nananom Ventures",location:"Toase",manager:""},{name:"Shop 002",location:"To be entered",manager:""},{name:"Shop 003",location:"To be entered",manager:""},{name:"Shop 004",location:"To be entered",manager:""}];
+let shops;try{shops=JSON.parse(localStorage.getItem("nvbms_shops"))||defaults}catch(e){shops=defaults}
+function save(){localStorage.setItem("nvbms_shops",JSON.stringify(shops));renderShops()}
+function renderShops(){document.getElementById("shopRows").innerHTML=shops.map((s,i)=>`<tr><td><input aria-label="Shop name" value="${esc(s.name)}" onchange="editShop(${i},'name',this.value)"></td><td><input aria-label="Location" value="${esc(s.location)}" onchange="editShop(${i},'location',this.value)"></td><td><input aria-label="Manager" value="${esc(s.manager)}" onchange="editShop(${i},'manager',this.value)"></td><td><button class="danger" onclick="removeShop(${i})">Remove</button></td></tr>`).join("");document.getElementById("shopCount").textContent=shops.length}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addShop(){let name=document.getElementById("shopName").value.trim();if(!name){alert("Enter a shop name.");return}shops.push({name,location:document.getElementById("shopLocation").value.trim(),manager:document.getElementById("shopManager").value.trim()});["shopName","shopLocation","shopManager"].forEach(id=>document.getElementById(id).value="");save()}
+function editShop(i,k,v){shops[i][k]=v;localStorage.setItem("nvbms_shops",JSON.stringify(shops))}
+function removeShop(i){if(confirm("Remove this shop from the prototype list?")){shops.splice(i,1);save()}}
+function calc(){let n=id=>Number(document.getElementById(id).value)||0;let sold=n("loaded")-n("returned"),expected=sold-n("newCredit")+n("collected"),diff=n("cash")-expected;document.getElementById("sold").textContent=money(sold);document.getElementById("expected").textContent=money(expected);document.getElementById("difference").textContent=money(diff);document.getElementById("status").textContent=Math.abs(diff)<.005?"Balanced":diff<0?"Short by "+money(-diff):"Surplus of "+money(diff)}
+function money(v){return "GH₵"+v.toLocaleString("en-GH",{minimumFractionDigits:2,maximumFractionDigits:2})}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab))}));
+renderShops();calc();
+</script>
+</body></html>
